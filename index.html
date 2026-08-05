@@ -120,8 +120,9 @@
   .obj-list li::before{content:counter(obj);position:absolute;left:12px;top:10px;width:26px;height:26px;background:var(--gold);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
 
   .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-  .mini-card{background:var(--white);border:1px solid #eadfc6;border-radius:14px;padding:18px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:.2s}
-  .mini-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mini-card{background:var(--white);border:1px solid #eadfc6;border-radius:14px;padding:18px;text-align:center;box-shadow:var(--shadow);cursor:default;transition:.2s}
+.mini-card[onclick]{cursor:pointer}
+  .mini-card[onclick]:hover{transform:translateY(-4px);border-color:var(--gold)}
   .mini-card .em{font-size:2rem}
   .mini-card h4{margin:8px 0 4px}
 
