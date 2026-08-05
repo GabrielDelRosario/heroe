@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La figura del héroe: del mito antiguo al héroe actual</title>
+<style>
+  :root{
+    --parchment:#f7efdc;
+    --parchment-2:#efe2c4;
+    --ink:#4a3728;
+    --purple:#3e2a5d;
+    --purple-2:#54397a;
+    --gold:#c9a227;
+    --gold-2:#e3bd4a;
+    --terra:#b95f3d;
+    --olive:#7a7a3a;
+    --green:#2e7d5b;
+    --red:#b03a2e;
+    --white:#fffdf7;
+    --shadow:0 4px 14px rgba(62,42,93,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--parchment);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--purple)}
+
+  /* ===== Barra superior ===== */
+  .appbar{
+    background:linear-gradient(120deg,var(--purple) 0%,var(--purple-2) 60%,var(--terra) 130%);
+    color:#fff;padding:18px 22px 14px;
+  }
+  .appbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .appbar h1{color:#fff;font-size:clamp(1.15rem,2.6vw,1.6rem);letter-spacing:.3px}
+  .appbar .tagline{font-size:.85rem;color:#e6d9f2;font-style:italic}
+  .app-ico{font-size:1.9rem}
+
+  .progress-track{height:6px;background:rgba(255,255,255,.22);border-radius:6px;margin-top:12px;overflow:hidden;max-width:1180px;margin-left:auto;margin-right:auto}
+  .progress-fill{height:100%;width:12.5%;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:.35s ease;border-radius:6px}
+
+  /* ===== Navegación por pestañas ===== */
+  nav.tabs{position:sticky;top:0;z-index:50;background:rgba(62,42,93,.97);backdrop-filter:blur(4px);box-shadow:0 3px 10px rgba(0,0,0,.18);overflow-x:auto}
+  .tabs ul{display:flex;list-style:none;max-width:1180px;margin:0 auto}
+  .tabs li{flex:0 0 auto}
+  .tabs button{
+    background:transparent;border:none;color:#e9deff;padding:13px 16px;font-size:.88rem;
+    cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:.2s;
+    font-family:inherit;
+  }
+  .tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+  .tabs button.active{color:var(--gold-2);border-bottom-color:var(--gold-2);font-weight:600}
+
+  /* ===== Contenedor ===== */
+  main{max-width:1180px;margin:0 auto;padding:26px 20px 40px}
+  .section{display:none;animation:fade .35s ease}
+  .section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--white);border-radius:14px;padding:24px 26px;margin:18px 0;
+    box-shadow:var(--shadow);border:1px solid #eadfc6;
+  }
+  .card h2{margin-bottom:8px;font-size:1.45rem}
+  .card h3{font-size:1.15rem;margin:14px 0 6px;color:var(--purple-2)}
+  .lead{font-size:1.05rem;color:#5d4a3a}
+
+  .icon-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .pi{display:inline-flex;align-items:center;gap:7px;background:var(--parchment-2);padding:6px 12px;border-radius:999px;font-size:.83rem;font-weight:600;color:var(--purple)}
+
+  /* insignias de actividad */
+  .act-badge{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;padding:5px 13px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:10px}
+  .leer{background:#e3d7f2;color:var(--purple)}
+  .explorar{background:#fbe3cf;color:var(--terra)}
+  .crear{background:#e4efc9;color:var(--olive)}
+  .evaluar{background:#d2ecdf;color:var(--green)}
+
+  /* botones */
+  .btn{
+    display:inline-block;background:var(--purple);color:#fff;border:none;padding:10px 20px;
+    border-radius:10px;font-size:.92rem;cursor:pointer;transition:.18s;font-family:inherit;font-weight:600;
+  }
+  .btn:hover{background:var(--purple-2);transform:translateY(-1px)}
+  .btn.gold{background:var(--gold);color:#3a2a08}
+  .btn.gold:hover{background:var(--gold-2)}
+  .btn.terra{background:var(--terra)}
+  .btn.terra:hover{background:#a14f31}
+  .btn.ghost{background:transparent;color:var(--purple);border:2px solid var(--purple)}
+  .btn.ghost:hover{background:#efe6fb}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .nav-next{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+
+  /* inputs */
+  input[type=text],input[type=email],textarea,select{
+    width:100%;padding:11px 13px;border:1.5px solid #d8c9a8;border-radius:9px;
+    font-size:.95rem;background:var(--white);font-family:inherit;color:var(--ink);
+  }
+  textarea{min-height:74px;resize:vertical}
+  label{font-weight:600;font-size:.9rem;color:var(--purple-2);display:block;margin:10px 0 4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+
+  /* ===== Inicio ===== */
+  .hero{
+    text-align:center;background:linear-gradient(160deg,var(--purple) 0%,var(--purple-2) 55%,#6b4a8a 100%);
+    color:#fff;border-radius:18px;padding:40px 26px;margin:18px 0;
+  }
+  .hero h1{color:#fff;font-size:clamp(1.6rem,4vw,2.6rem);text-shadow:0 3px 12px rgba(0,0,0,.4)}
+  .hero p{max-width:720px;margin:12px auto 0;font-size:1.05rem;color:#efe6fb}
+  .hero img{max-width:220px;width:100%;border-radius:50%;border:4px solid var(--gold-2);box-shadow:0 8px 24px rgba(0,0,0,.35);margin-top:18px}
+  .hero .pregunta{margin-top:20px;font-weight:700;font-size:1.15rem;background:rgba(255,255,255,.12);padding:12px 18px;border-radius:12px;display:inline-block}
+
+  .obj-list{list-style:none;counter-reset:obj}
+  .obj-list li{counter-increment:obj;padding:10px 12px 10px 46px;position:relative;background:var(--parchment);border-radius:10px;margin:8px 0;font-size:.97rem}
+  .obj-list li::before{content:counter(obj);position:absolute;left:12px;top:10px;width:26px;height:26px;background:var(--gold);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+  .mini-card{background:var(--white);border:1px solid #eadfc6;border-radius:14px;padding:18px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:.2s}
+  .mini-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .mini-card .em{font-size:2rem}
+  .mini-card h4{margin:8px 0 4px}
+
+  /* ===== tabla comparativa / chips ===== */
+  .compara{width:100%;border-collapse:collapse;margin-top:10px}
+  .compara th,.compara td{border:1px solid #ded2b5;padding:11px 13px;font-size:.95rem;text-align:left}
+  .compara th{background:var(--purple);color:#fff}
+  .compara th:last-child{background:var(--terra)}
+  .compara td.h1{background:#efe6fb;font-weight:700;color:var(--purple);width:34%}
+
+.chip-box{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;background:var(--parchment);border-radius:10px;padding:10px;border:1.5px dashed #c9ba8b}
+  .chip{background:var(--gold-2);color:#3a2a08;padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:600;animation:pop .25s ease}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .encuesta{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .enc-op{display:flex;align-items:center;gap:12px;background:var(--parchment);border-radius:10px;padding:8px 14px;cursor:pointer;border:1.5px solid transparent;position:relative;overflow:hidden}
+  .enc-op:hover{border-color:var(--gold)}
+  .enc-bar{position:absolute;inset:0;background:linear-gradient(90deg,#e7d9f7,#f6eed3);z-index:0;width:0;transition:.4s ease}
+  .enc-op span{position:relative;z-index:1}
+  .enc-op .pct{position:relative;z-index:1;margin-left:auto;font-weight:700;color:var(--purple)}
+
+  /* ===== timeline ===== */
+  .tl{display:flex;gap:6px;position:relative;margin:26px 0 10px;padding:10px 0}
+  .tl::before{content:"";position:absolute;top:30px;left:3%;right:3%;height:4px;background:linear-gradient(90deg,var(--purple-2),var(--gold),var(--terra),var(--green));border-radius:4px}
+  .tl-item{flex:1;text-align:center;position:relative;cursor:pointer;z-index:1}
+  .tl-dot{width:46px;height:46px;border-radius:50%;background:var(--white);border:3px solid var(--purple-2);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:1.35rem;transition:.2s;box-shadow:var(--shadow)}
+  .tl-item.active .tl-dot{background:var(--gold);border-color:var(--gold);transform:scale(1.12)}
+  .tl-item .tl-label{font-size:.8rem;font-weight:700;color:var(--purple-2)}
+  @media(max-width:720px){.tl{flex-wrap:wrap}.tl-item{flex:0 0 50%}}
+
+  .era-card{border-left:5px solid var(--gold);padding:6px 0 6px 16px}
+  .era-card img{max-height:190px;border-radius:10px;width:auto;max-width:100%;margin-top:8px}
+
+  /* glosario */
+  .glosario{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .gl-term{background:var(--white);border:1.5px solid #eadfc6;border-radius:12px;overflow:hidden}
+  .gl-term button{width:100%;background:none;border:none;padding:13px 15px;font-weight:700;font-size:.98rem;color:var(--purple);cursor:pointer;text-align:left;font-family:inherit;display:flex;justify-content:space-between;align-items:center}
+  .gl-term button::after{content:"+";font-size:1.2rem;color:var(--gold)}
+  .gl-term.open button::after{content:"–"}
+  .gl-desc{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 15px;color:#5d4a3a;font-size:.92rem}
+  .gl-term.open .gl-desc{max-height:280px;padding:0 15px 14px}
+
+  /* clasificación */
+  .clas-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--parchment);border-radius:10px;padding:10px 14px;margin:8px 0}
+  .clas-item .st{flex:1;min-width:180px;font-weight:600}
+  .clas-item button{padding:7px 14px;border-radius:8px;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:700;cursor:pointer;font-size:.85rem;font-family:inherit;transition:.15s}
+  .clas-item button.pick{background:var(--purple);color:#fff}
+  .clas-item.correcto{border-left:5px solid var(--green)}
+  .clas-item.incorrecto{border-left:5px solid var(--red)}
+
+  /* feedback */
+  .fb{display:none;border-radius:10px;padding:13px 16px;margin:12px 0;font-size:.95rem;line-height:1.5}
+  .fb.ok{display:block;background:#d2ecdf;border:1px solid #a4cdb8;color:#1f5b40}
+  .fb.warn{display:block;background:#fbe3cf;border:1px solid #e2b493;color:#7c3d1f}
+  .fb.info{display:block;background:#e3d7f2;border:1px solid #c3aee0;color:#3e2a5d}
+  .fb .f-label{font-weight:800;display:block;margin-bottom:3px}
+
+  /* quiz */
+  .quiz-q{background:var(--parchment);border-radius:12px;padding:16px;margin:14px 0}
+  .quiz-q h4{font-size:1rem;margin-bottom:10px}
+  .quiz-op{display:block;background:var(--white);border:1.5px solid #ded2b5;padding:9px 13px;border-radius:9px;margin:6px 0;cursor:pointer;font-size:.93rem;transition:.15s}
+  .quiz-op:hover{border-color:var(--purple)}
+  .quiz-op.sel{border-color:var(--purple);background:#efe6fb;font-weight:600}
+  .quiz-op.right{border-color:var(--green);background:#d2ecdf}
+  .quiz-op.wrong{border-color:var(--red);background:#f6d9d5}
+
+  /* resultado quiz */
+  .score-circle{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--s)*1%),#e7d9a0 0);display:flex;align-items:center;justify-content:center;margin:10px auto}
+  .score-circle .in{width:92px;height:92px;border-radius:50%;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:var(--purple)}
+
+  /* montaje final "mi héroe" */
+  .ficha-heroe{background:linear-gradient(160deg,#fff8ea,#f3e7cd);border:2px solid var(--gold);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .ficha-heroe h3{color:var(--terra);border-bottom:2px dashed var(--gold);padding-bottom:6px}
+
+  footer{background:var(--purple);color:#d9ccf0;padding:24px 20px;text-align:center;font-size:.85rem}
+  footer a{color:var(--gold-2)}
+  .marca{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .mark{font-size:1.5rem}
+  .hide{display:none!important}
+  .help{font-size:.8rem;color:#8a7763;font-style:italic}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <span class="app-ico">🏛️</span>
+    <div>
+      <h1>La figura del héroe: del mito antiguo al héroe actual</h1>
+      <div class="tagline">Recorrido interactivo para Lengua Española · Tramo 5 · Grado 8</div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+</header>
+
+<nav class="tabs" aria-label="Secciones del recorrido">
+  <ul id="tabList">
+    <li><button class="active" data-sec="inicio">🏛️ Inicio</button></li>
+    <li><button data-sec="exploracion">💡 Exploración</button></li>
+    <li><button data-sec="concepto">📖 Concepto</button></li>
+    <li><button data-sec="evolucion">🗺️ Evolución</button></li>
+    <li><button data-sec="mitos">🏺 Los mitos</button></li>
+    <li><button data-sec="hercules">🦁 Hércules</button></li>
+    <li><button data-sec="final">🎭 Mi héroe</button></li>
+    <li><button data-sec="evaluacion">✅ Evaluación</button></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 1 · INICIO                                           -->
+  <!-- ============================================================= -->
+  <section class="section active" id="sec-inicio">
+    <div class="hero">
+      <h1>La figura del héroe en los mitos</h1>
+      <p>
+        En este recorrido vamos a descubrir cómo la figura del héroe ha cambiado a través del tiempo.
+        Analizaremos héroes de los mitos antiguos, personajes actuales y construiremos nuestra propia
+        mirada sobre qué significa ser un héroe.
+      </p>
+      <img src="Inicio%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/_e7f376b3_92c4_4ab8_be11_ae1907d39591_9lXU.png" alt="La figura del héroe">
+      <div class="pregunta">❓ ¿Qué características debería tener una persona para ser considerada un héroe?</div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Objetivos del recorrido</h2>
+      <p class="lead">Al finalizar, vas a ser capaz de:</p>
+      <ul class="obj-list">
+        <li>Reconocer las características principales del héroe dentro de los relatos míticos.</li>
+        <li>Diferenciar las representaciones del héroe en distintas épocas y contextos culturales.</li>
+        <li>Comparar la figura del héroe mitológico con los héroes contemporáneos.</li>
+        <li>Elaborar producciones propias utilizando las características del género mítico.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🧭 ¿Cómo se recorre?</h2>
+      <p class="lead">Cada sección tiene una actividad. Buscá los íconos que indican qué vas a hacer:</p>
+      <div class="cards-grid">
+        <div class="mini-card" onclick="go('exploracion')"><div class="em">💡</div><h4>Explorar</h4><p class="help">Activar ideas previas con la lluvia de ideas y la encuesta.</p></div>
+        <div class="mini-card" onclick="go('concepto')"><div class="em">📖</div><h4>Leer</h4><p class="help">Conocer definiciones y contenidos clave.</p></div>
+        <div class="mini-card" onclick="go('evolucion')"><div class="em">🗺️</div><h4>Explorar</h4><p class="help">Recorrer la línea del tiempo del héroe.</p></div>
+        <div class="mini-card" onclick="go('hercules')"><div class="em">✏️</div><h4>Crear</h4><p class="help">Transformar a Hércules y crear tu héroe.</p></div>
+        <div class="mini-card" onclick="go('evaluacion')"><div class="em">✅</div><h4>Evaluar</h4><p class="help">Comprobar lo aprendido.</p></div>
+      </div>
+    </div>
+
+    <div class="nav-next">
+      <span></span>
+      <button class="btn gold" onclick="go('exploracion')">Comenzar el recorrido →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 2 · EXPLORACIÓN INICIAL                              -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-exploracion">
+    <div class="card">
+      <span class="act-badge explorar">🔍 Explorar</span>
+      <h2>💡 Lluvia de ideas</h2>
+      <p class="lead">Escribí todas las palabras que asociás con la palabra <strong>«héroe»</strong>. No hay respuestas incorrectas: ¡cuantas más, mejor!</p>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <input type="text" id="ideaInput" placeholder="Escribí una palabra o idea…" onkeydown="if(event.key==='Enter')addIdea()">
+        <button class="btn gold" onclick="addIdea()">Agregar</button>
+      </div>
+      <div class="chip-box" id="chipBox" style="margin-top:14px">
+        <span class="chip">💪 fuerte</span>
+        <span class="chip">🦸 valiente</span>
+        <span class="chip">🏺 mitológico</span>
+      </div>
+      <p class="help">💡 Consejo: no borres tu lista, la vas a comparar al final del recorrido.</p>
+    </div>
+
+    <div class="card">
+      <span class="act-badge explorar">🔍 Explorar</span>
+      <h2>📊 Encuesta interactiva</h2>
+      <p class="lead"><strong>¿Qué características debería tener una persona para ser considerada un héroe?</strong> Votá la opción con la que más coincidís y mirá lo que piensa el resto.</p>
+      <div class="encuesta" id="encuesta">
+        <div class="enc-op" data-opt="0" onclick="vote(0)"><div class="enc-bar" id="bar0"></div><span>🦸 Tener súper poderes</span><span class="pct" id="pct0">0%</span></div>
+        <div class="enc-op" data-opt="1" onclick="vote(1)"><div class="enc-bar" id="bar1"></div><span>🛡️ Ser valiente</span><span class="pct" id="pct1">0%</span></div>
+        <div class="enc-op" data-opt="2" onclick="vote(2)"><div class="enc-bar" id="bar2"></div><span>🤝 Ayudar a otras personas</span><span class="pct" id="pct2">0%</span></div>
+        <div class="enc-op" data-opt="3" onclick="vote(3)"><div class="enc-bar" id="bar3"></div><span>⭐ Ser una persona famosa</span><span class="pct" id="pct3">0%</span></div>
+        <div class="enc-op" data-opt="4" onclick="vote(4)"><div class="enc-bar" id="bar4"></div><span>💪 Tener mucha fuerza física</span><span class="pct" id="pct4">0%</span></div>
+        <div class="enc-op" data-opt="5" onclick="vote(5)"><div class="enc-bar" id="bar5"></div><span>⚡ Descender de un dios</span><span class="pct" id="pct5">0%</span></div>
+      </div>
+      <div class="fb info" id="encFb">
+        <span class="f-label">🔎 Para pensar</span>
+        En los mitos, los héroes descendían de los dioses o tenían fuerzas extraordinarias. Los héroes de hoy, en cambio, suelen ser personas comunes que realizan acciones valiosas. Al avanzar en el recorrido lo vamos a comprobar.
+      </div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('inicio')">← Volver</button>
+      <button class="btn gold" onclick="go('concepto')">Siguiente: ¿Qué es un héroe? →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 3 · CONCEPTO DE HÉROE                                -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-concepto">
+    <div class="card">
+      <span class="act-badge leer">📖 Leer</span>
+      <h2>Definición de la Real Academia Española</h2>
+      <p class="lead"><em>héroe, rína</em> · Del lat. <em>heros</em>, y este del gr. <em>ἥρως hḗrōs</em>.</p>
+      <div class="cards-grid">
+        <div class="mini-card"><div class="em">💗</div><h4>1</h4><p>Persona que realiza una acción muy abnegada en beneficio de una causa noble.</p></div>
+        <div class="mini-card"><div class="em">🏆</div><h4>2</h4><p>Persona ilustre y famosa por sus hazañas o virtudes.</p></div>
+        <div class="mini-card"><div class="em">⚔️</div><h4>3</h4><p>En un poema o relato, personaje destacado que actúa de manera valerosa y arriesgada.</p></div>
+        <div class="mini-card"><div class="em">🎬</div><h4>4</h4><p>Protagonista de una obra de ficción.</p></div>
+        <div class="mini-card"><div class="em">🌟</div><h4>5</h4><p>Persona a la que alguien convierte en objeto de su especial admiración.</p></div>
+        <div class="mini-card"><div class="em">🏺</div><h4>6</h4><p>En la mitología antigua, hombre nacido de un dios o una diosa y de un ser humano; más que hombre y menos que dios. Ej.: Hércules, Aquiles, Eneas.</p></div>
+      </div>
+      <img src="%C2%BFQu%C3%A9%20es%20un%20h%C3%A9roe_%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/_7a0887a6_2656_4e2c_b3de_d2cc8654bf23_wfYG.png" alt="Representaciones de héroes" style="max-width:340px;width:100%;border-radius:12px;margin:16px auto 0;display:block;box-shadow:var(--shadow)">
+    </div>
+
+    <div class="card">
+      <span class="act-badge leer">📖 Leer · Explorar</span>
+      <h2>Héroe mítico vs. Héroe actual</h2>
+      <p class="lead">Compará ambas columnas y después jugá a clasificar cada característica.</p>
+      <table class="compara">
+        <thead><tr><th>Héroe mítico</th><th>Héroe actual</th></tr></thead>
+        <tbody>
+          <tr><td>Posee características extraordinarias</td><td>Puede ser una persona común</td></tr>
+          <tr><td>Relacionado con dioses y mitos</td><td>Relacionado con acciones sociales</td></tr>
+          <tr><td>Ejemplo: Hércules</td><td>Ejemplo: médicos, bomberos, personas solidarias</td></tr>
+        </tbody>
+      </table>
+
+      <h3>🧩 Actividad: clasificá cada característica</h3>
+      <p class="help">Elegí a qué columna pertenece cada afirmación y luego presioná «Comprobar».</p>
+      <div id="clasItems"></div>
+      <div style="margin-top:12px"><button class="btn" onclick="checkClas()">Comprobar clasificación</button>
+      <button class="btn terra" onclick="resetClas()" style="margin-left:8px">Reiniciar</button></div>
+      <div class="fb" id="clasFb"></div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('exploracion')">← Volver</button>
+      <button class="btn gold" onclick="go('evolucion')">Siguiente: Evolución del héroe →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 4 · EVOLUCIÓN HISTÓRICA                              -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-evolucion">
+    <div class="card">
+      <span class="act-badge explorar">🔍 Explorar</span>
+      <h2>El héroe a través del tiempo</h2>
+      <p class="lead">
+        El héroe, según el escritor de mitología <strong>Joseph Campbell</strong>, ha sufrido transformaciones
+        por cuestiones culturales, religiosas y sociales. Tocá cada etapa de la línea de tiempo.
+      </p>
+
+      <div class="tl" id="timeline">
+        <div class="tl-item active" onclick="era(0)"><div class="tl-dot">🏺</div><div class="tl-label">Mitológico</div></div>
+        <div class="tl-item" onclick="era(1)"><div class="tl-dot">⚔️</div><div class="tl-label">Guerrero</div></div>
+        <div class="tl-item" onclick="era(2)"><div class="tl-dot">🦸</div><div class="tl-label">Historietas</div></div>
+        <div class="tl-item" onclick="era(3)"><div class="tl-dot">💗</div><div class="tl-label">Cotidiano</div></div>
+      </div>
+
+      <div id="eraContent"></div>
+    </div>
+
+    <div class="card">
+      <span class="act-badge evaluar">✅ Evaluar</span>
+      <h2>🎬 El camino del héroe</h2>
+      <p class="lead">Mirá el video y respondé: ¿qué cualidades tienen los héroes que aparecen?</p>
+      <div class="video-wrap" style="position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0">
+        <iframe style="position:absolute;inset:0;width:100%;height:100%" src="https://www.youtube.com/embed/ECFip3dOCNQ" title="El camino del héroe (TED-Ed)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <h3>Marcá todas las cualidades que viste en el video:</h3>
+      <div id="vidQ"></div>
+      <div style="margin-top:12px"><button class="btn" onclick="checkVid()">Comprobar</button></div>
+      <div class="fb" id="vidFb"></div>
+    </div>
+
+    <div class="card">
+      <span class="act-badge crear">✏️ Crear</span>
+      <h2>⚖️ Compará dos héroes de diferentes épocas</h2>
+      <div class="grid2">
+        <div>
+          <label>Ciudad A: elegí un héroe</label>
+          <select id="cmpA">
+            <option value="0">Héroe mitológico (Aquiles)</option>
+            <option value="1">Héroe guerrero (Esparta)</option>
+            <option value="2">Héroe de historietas (Spider-Man)</option>
+            <option value="3">Héroe cotidiano (una doctora)</option>
+          </select>
+        </div>
+        <div>
+          <label>Ciudad B: elegí otro héroe</label>
+          <select id="cmpB">
+            <option value="0">Héroe mitológico (Aquiles)</option>
+            <option value="1">Héroe guerrero (Esparta)</option>
+            <option value="2" selected>Héroe de historietas (Spider-Man)</option>
+            <option value="3">Héroe cotidiano (una doctora)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px"><button class="btn gold" onclick="compareHeroes()">Comparar héroes</button></div>
+      <div id="cmpResult"></div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('concepto')">← Volver</button>
+      <button class="btn gold" onclick="go('mitos')">Siguiente: Los mitos →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 5 · LOS MITOS                                        -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-mitos">
+    <div class="card">
+      <span class="act-badge leer">📖 Leer</span>
+      <h2>¿Qué es un mito?</h2>
+      <p class="lead">
+        Según la RAE, un <strong>mito</strong> es una narración maravillosa situada fuera del tiempo histórico,
+        protagonizada por personajes de carácter divino o heroico. La palabra viene del griego <em>mythos</em>,
+        que significa «hablar, conversar y contar».
+      </p>
+      <p>
+        En la cultura griega, los mitos explicaban los orígenes del mundo y de los hombres, y eran relatos
+        <strong>orales</strong> que contaban los poetas. Eran parte esencial de los poemas griegos y servían
+        para justificar la realidad del presente.
+      </p>
+
+      <h3>🎬 Audiolección: mitos de la antigüedad</h3>
+      <div class="video-wrap" style="position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0">
+        <iframe style="position:absolute;inset:0;width:100%;height:100%" src="https://www.youtube.com/embed/dOZzwlO5qjE" title="¿Qué es un mito?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <details>
+        <summary style="cursor:pointer;font-weight:700;color:var(--purple);margin-top:6px">📝 Transcripción del audio</summary>
+        <div style="background:var(--parchment);border-radius:10px;padding:14px;margin-top:10px;font-size:.93rem">
+          <p>Hola, chicos: en esta audiolección vamos a hablar de lo que es un mito.</p>
+          <p>La palabra mito proviene del griego <em>mythos</em>. La primera entrada del diccionario dice que es una narración maravillosa situada fuera del tiempo histórico y protagonizada por personajes de carácter divino o heroico. La segunda entrada dice que es una historia ficticia o personaje literario o artístico que encarna algún aspecto universal de la condición humana.</p>
+          <p>Ya para los griegos la palabra tenía varios significados. Los mitos explicaban cómo eran las cosas en otros tiempos y los orígenes del mundo y de los hombres.</p>
+          <p>Los héroes, mortales como los hombres pero tan capaces como los dioses, significaban para los griegos el modelo de un pasado inalcanzable que servía para justificar la realidad del presente. Por ejemplo, Teseo como héroe civilizador de Atenas.</p>
+          <p>Mito proviene de <em>mythos</em>, antiguo correspondiente al verbo <em>mythiomai</em>, que significa hablar, conversar y contar. En la época en que mito designaba un cuento, este no era un texto, sino un relato oral y tradicional, próximo a quien lo contaba. Quienes los contaban eran poetas, por eso los mitos fueron parte esencial de los poemas griegos.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <span class="act-badge leer">📖 Leer</span>
+      <h2>📚 Glosario interactivo</h2>
+      <p class="lead">Tocá cada término para abrir su definición.</p>
+      <div class="glosario">
+        <div class="gl-term"><button onclick="gl(this)">Mito <span class="help">(palabra clave)</span></button><div class="gl-desc">Narración maravillosa situada fuera del tiempo histórico, protagonizada por personajes divinos o heroicos. Relato oral que se transmitía de generación en generación.</div></div>
+        <div class="gl-term"><button onclick="gl(this)">Héroe</button><div class="gl-desc">Personaje de carácter extraordinario. En la antigüedad nacía de un dios y de un ser humano; hoy puede ser una persona común que realiza acciones valiosas.</div></div>
+        <div class="gl-term"><button onclick="gl(this)">Semidiós</button><div class="gl-desc">Ser nacido de un dios o una diosa y de un ser humano: más que hombre y menos que dios. Hércules, Aquiles y Eneas son semidioses.</div></div>
+        <div class="gl-term"><button onclick="gl(this)">Relato oral</button><div class="gl-desc">Texto que se cuenta y transmite de palabra, sin estar escrito. Los poemas griegos conservaron muchos mitos orales.</div></div>
+        <div class="gl-term"><button onclick="gl(this)">Cosmogonía</button><div class="gl-desc">Relato mítico que explica el origen del mundo y de los seres que lo habitan. Los griegos usaban los mitos con ese fin.</div></div>
+        <div class="gl-term"><button onclick="gl(this)">Épica</button><div class="gl-desc">Género literario que narra las hazañas de héroes y dioses, como la <em>Ilíada</em> y la <em>Odisea</em>.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="act-badge leer">📖 Leer</span>
+      <h2>🌍 Ejemplos de mitos</h2>
+      <div class="cards-grid">
+        <div class="mini-card"><div class="em">🏛️</div><h4>Teseo y Atenas</h4><p>Héroe civilizador y aculturador que usó Atenas como modelo para justificar su realidad.</p></div>
+        <div class="mini-card"><div class="em">🦁</div><h4>Hércules y el león de Nemea</h4><p>Primer trabajo del héroe: capturar a una fiera de piel invulnerable.</p></div>
+        <div class="mini-card"><div class="em">⚔️</div><h4>Aquiles en Troya</h4><p>Gran guerrero de la <em>Ilíada</em>, casi invencible, con una sola debilidad.</p></div>
+        <div class="mini-card"><div class="em">🧭</div><h4>Ulises y la Odisea</h4><p>Héroe que supera pruebas y monstruos en su viaje de regreso a Ítaca.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="act-badge evaluar">✅ Evaluar</span>
+      <h2>🕵️ Detectives del mito</h2>
+      <p class="lead">Leé este fragmento del mito y completá el informe del detective.</p>
+      <div style="background:#fcebba;border:2px solid #d9b96a;border-radius:12px;padding:16px;font-style:italic;margin:12px 0">
+        «Un temible león asola la región de <strong>Nemea</strong> y devora personas y rebaños. Tiene la piel <strong>invulnerable</strong> y habita una caverna con dos salidas. Capturarlo es el primer trabajo que el rey <strong>Euristeo</strong> impone a <strong>Hércules</strong>. El héroe parte hacia la floresta, sin temor y con la voluntad de vencer. Cuando lo encuentra, dispara una flecha que no logra herirlo. Entonces pelea cuerpo a cuerpo y logra <strong>estrangularlo</strong>. <strong>Júpiter</strong> transforma al león en una <strong>constelación</strong> que recuerda para siempre la gloria de Hércules.»
+      </div>
+      <div class="grid2">
+        <div><label>🕵️ Personajes</label><textarea id="detP">Hércules</textarea></div>
+        <div><label>📍 Lugar</label><textarea id="detL"></textarea></div>
+        <div><label>⏳ Tiempo</label><textarea id="detT"></textarea></div>
+        <div><label>✨ Elementos sobrenaturales</label><textarea id="detS" placeholder="Ej.: león con piel invulnerable…"></textarea></div>
+      </div>
+      <label>⚔️ Conflicto</label><textarea id="detC"></textarea>
+      <div style="margin-top:12px"><button class="btn" onclick="checkDet()">Enviar informe</button></div>
+      <div class="fb" id="detFb"></div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('evolucion')">← Volver</button>
+      <button class="btn gold" onclick="go('hercules')">Siguiente: El mito de Hércules →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 6 · HÉRCULES                                         -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-hercules">
+    <div class="card">
+      <span class="act-badge explorar">🔍 Explorar</span>
+      <h2>Analicemos una imagen</h2>
+      <p class="lead">Observá la imagen con atención y respondé antes de leer el mito.</p>
+      <img src="El%20mito%20de%20H%C3%A9rcules%20y%20el%20le%C3%B3n%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/_620d6fd1_b17e_45f1_b94b_34759bebcb3c_iZ8d.png" alt="El mito de Hércules y el león" style="max-width:420px;width:100%;border-radius:12px;margin:12px auto;display:block;box-shadow:var(--shadow)">
+      <h3>Antes de leer, respondé:</h3>
+      <ul style="padding-left:22px;margin-top:8px">
+        <li>¿Qué te sugiere la imagen?</li>
+        <li>¿Qué es lo que está pasando en ella?</li>
+        <li>¿Dónde se encuentran?</li>
+        <li>¿Qué propone la espada?</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="act-badge leer">📖 Leer</span>
+      <h2>El mito de Hércules y el león de Nemea</h2>
+      <div style="background:#fcebba;border:2px solid #d9b96a;border-radius:12px;padding:18px 22px;font-family:Georgia,serif;line-height:1.65">
+        <p style="text-align:center;font-weight:800;font-size:1.3rem;color:#7c4a1a;margin-bottom:12px">Hércules y el león de Nemea</p>
+        <p>Un temible león está asolando a <strong><em>Nemea</em></strong>: devora personas y rebaños. Tiene la piel invulnerable y habita una caverna con dos salidas. Nació de dos monstruos: Equidna y Ortro, y su descendencia es también monstruosa.</p>
+        <p>Capturar a la fiera es el primero de los trabajos que el medroso Euristeo impone a Hércules.</p>
+        <p>Sin temor, a pecho descubierto y con la voluntad de vencer, el héroe parte hacia Nemea. Solo piensa en su próximo enemigo. La gente no quiere ni siquiera pronunciar el nombre de la fiera, como si nombrarla pudiera hacerla aparecer. Hércules penetra en la floresta y marcha días y días… hasta que da con una caverna.</p>
+        <p>Escondido detrás de un arbusto, ve cómo el león sale de su gruta con una presa en el hocico. <strong>Hércules</strong> se aproxima, espera a que el enemigo se vuelva y lo encare, ojo a ojo, miedo a miedo. Entonces dispara una flecha, pero no consigue herirlo: la piel del león es invulnerable.</p>
+        <p>El ataque atemoriza a la fiera y la lleva a refugiarse en la caverna. Rápidamente, el héroe penetra en la guarida y cierra una de las salidas. Después embiste empuñando la maza. El león retrocede hasta quedar pegado a la pared. Hércules lo sujeta con sus manos poderosas y se entabla una feroz lucha cuerpo a cuerpo, hasta que <strong>lo domina y lo estrangula</strong>.</p>
+        <p>Cuando se convence de que el león ya no respira, usa las mismas garras de la fiera para arrancarle la piel y la cabeza, que más tarde le servirán de armadura y casco. Feliz y cansado, lleva el cadáver a la puerta de la ciudad. El heraldo corre hasta el rey para contarle la victoria del héroe en su primer trabajo.</p>
+        <p>Y <strong>Júpiter</strong> transforma al león en una <strong>constelación</strong> que marca en el cielo, perpetuamente, <strong>la gloria de Hércules</strong>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="act-badge evaluar">✅ Evaluar</span>
+      <h2>Comprensión lectora</h2>
+      <p class="lead">Partiendo de la lectura del mito, respondé:</p>
+      <ol style="padding-left:22px;margin-top:8px">
+        <li>¿Quién es el héroe en el relato?</li>
+        <li>¿Cómo se describe al héroe?</li>
+        <li>¿Qué categorías de palabras se utilizan para describir a una persona? (pista: pensá en los <strong>adjetivos</strong>)</li>
+      </ol>
+      <label>El héroe es…</label><textarea id="comp1" placeholder="Ej.: Hércules, un semidiós hijo de Júpiter…"></textarea>
+      <label>Se lo describe como…</label><textarea id="comp2" placeholder="Ej.: sin temor, con voluntad de vencer, poderoso…"></textarea>
+      <label>Las palabras que lo describen son del tipo…</label><textarea id="comp3" placeholder="Ej.: adjetivos, porque describen cualidades…"></textarea>
+      <div style="margin-top:12px"><button class="btn" onclick="checkComp()">Comprobar mis respuestas</button></div>
+      <div class="fb" id="compFb"></div>
+      <img src="Actividad%20de%20comprensi%C3%B3n%20lectora%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/_e79deb83_cf9e_49e8_a24e_d681ce5f86e5__MRV.png" alt="Hércules y el león de Nemea" style="max-width:380px;width:100%;border-radius:12px;margin-top:14px;display:block;box-shadow:var(--shadow)">
+    </div>
+
+    <div class="card">
+      <span class="act-badge crear">✏️ Crear</span>
+      <h2>Transformá al héroe: «Hércules en el siglo XXI»</h2>
+      <p class="lead">
+        Ya analizaste el mito de Hércules. Ahora creá una <strong>versión actual</strong> del héroe.
+        Su poder extraordinario puede convertirse en otra cosa: constancia, solidaridad, valentía…
+      </p>
+      <div class="grid2">
+        <div><label>🌆 Un problema actual que debe resolver</label><textarea id="thP" placeholder="Ej.: la contaminación del río del barrio…"></textarea></div>
+        <div><label>💪 Una característica heroica (puede venir del mito)</label><textarea id="thC" placeholder="Ej.: fuerza de voluntad, valentía…"></textarea></div>
+      </div>
+      <label>⚡ Una acción para resolverlo</label><textarea id="thA" placeholder="Ej.: organiza una campaña de limpieza…"></textarea>
+      <label>📦 Producto final (elegí una opción)</label>
+      <select id="thProd">
+        <option value="historia">Historia breve</option>
+        <option value="historieta">Historieta</option>
+        <option value="presentacion">Presentación digital</option>
+      </select>
+      <label>✍️ Tu producción (escribí o pegá aquí tu creación)</label><textarea id="thTexto" style="min-height:120px" placeholder="Desarrollá acá tu versión de Hércules en el siglo XXI…"></textarea>
+      <div style="margin-top:12px"><button class="btn gold" onclick="transformHero()">Revisar mi producción</button></div>
+      <div class="fb" id="thFb"></div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('mitos')">← Volver</button>
+      <button class="btn gold" onclick="go('final')">Siguiente: Proyecto «Mi héroe» →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 7 · ACTIVIDAD FINAL · MI HÉROE                       -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-final">
+    <div class="card">
+      <span class="act-badge crear">✏️ Crear</span>
+      <h2>🎭 Proyecto final: «Mi héroe»</h2>
+      <p class="lead">
+        Llegó el momento de poner en juego todo lo aprendido. Vas a crear una producción donde:
+      </p>
+      <ol class="obj-list" style="margin-top:10px">
+        <li>Definás qué entendés por <strong>héroe</strong>.</li>
+        <li>Compare<strong>s</strong> héroes antiguos y actuales.</li>
+        <li>Expliqués qué características debe tener un héroe.</li>
+        <li>Cre<strong>és un personaje propio</strong> (nombre, aspecto, habilidades, cualidades, fortalezas y debilidades).</li>
+      </ol>
+      <div style="background:#e4efc9;border-radius:10px;padding:12px 16px;margin-top:12px;font-size:.92rem;color:#3e5818">
+        💡 Podés tomar como modelo la consigna del MED original: personaje divino o héroe (dioses, sirenas, centauros…) y escribir un breve texto de hasta diez renglones.
+      </div>
+    </div>
+
+    <div class="card ficha-heroe">
+      <h3>🧾 Ficha técnica de tu héroe</h3>
+      <div class="grid2">
+        <div><label>Nombre del personaje</label><input type="text" id="mhNombre" placeholder="Ej.: Liria, hija del río"></div>
+        <div><label>Aspecto</label><input type="text" id="mhAspecto" placeholder="Ej.: cabello de algas, ojos verde mar"></div>
+        <div><label>Habilidades</label><input type="text" id="mhHab" placeholder="Ej.: hablar con los animales"></div>
+        <div><label>Cualidades</label><input type="text" id="mhCual" placeholder="Ej.: solidaria, justa, curiosa"></div>
+        <div><label>Fortalezas</label><input type="text" id="mhFort" placeholder="Ej.: nunca abandona"></div>
+        <div><label>Debilidades</label><input type="text" id="mhDeb" placeholder="Ej.: demasiado confiada"></div>
+      </div>
+      <label>Tu definición de héroe</label><textarea id="mhDef" placeholder="Para mí, un héroe es…"></textarea>
+      <label>Comparación: héroe antiguo vs. héroe actual</label><textarea id="mhCmp" placeholder="El héroe mitológico… en cambio, el héroe actual…"></textarea>
+      <label>Breve historia de tu héroe (hasta 10 renglones)</label><textarea id="mhHist" style="min-height:110px" placeholder="Cuenta cómo actúa, qué conflicto enfrenta y cómo lo resuelve…"></textarea>
+      <div style="margin-top:14px"><button class="btn gold" onclick="buildHero()">Generar mi ficha de héroe</button></div>
+      <div id="mhOut"></div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('hercules')">← Volver</button>
+      <button class="btn gold" onclick="go('evaluacion')">Siguiente: Evaluación y cierre →</button>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SECCIÓN 8 · EVALUACIÓN Y CIERRE                              -->
+  <!-- ============================================================= -->
+  <section class="section" id="sec-evaluacion">
+    <div class="card">
+      <span class="act-badge evaluar">✅ Evaluar</span>
+      <h2>Evaluación integradora</h2>
+      <p class="lead">Respondé las preguntas. En cada una vas a recibir una retroalimentación que te ayuda a seguir aprendiendo.</p>
+      <div id="quizBox"></div>
+      <div style="margin-top:14px">
+        <button class="btn" onclick="gradeQuiz()">Corregir evaluación</button>
+        <button class="btn terra" onclick="resetQuiz()" style="margin-left:8px">Reiniciar</button>
+      </div>
+      <div class="fb" id="quizFb"></div>
+      <div id="quizScore" style="text-align:center;margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <span class="act-badge crear">✏️ Crear</span>
+      <h2>🏁 Cierre: el héroe que sabemos ver</h2>
+      <p class="lead">Ahora volvé a tu lista de ideas de la <strong>Sección Exploración</strong> y mirá cuánto cambió tu mirada.</p>
+      <div class="grid2">
+        <div>
+          <h3>Antes pensaba que…</h3>
+          <textarea id="cierreAntes" placeholder="Un héroe es…"></textarea>
+        </div>
+        <div>
+          <h3>Ahora pienso que…</h3>
+          <textarea id="cierreAhora" placeholder="Un héroe es…"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:14px"><button class="btn gold" onclick="cierre()">Compartir mi reflexión</button></div>
+      <div class="fb" id="cierreFb"></div>
+    </div>
+
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('final')">← Volver</button>
+      <button class="btn ghost" onclick="go('inicio')">🏛️ Volver al inicio</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>La figura del héroe: del mito antiguo al héroe actual</strong></p>
+  <p>Rediseño del MED <em>«La figura del héroe en los mitos»</em> · Lengua Española · Tramo 5 · Grado 8</p>
+  <p>Contenido original: Prof. Valeria Aiscorbe · REA Ceibal / eXeLearning</p>
+  <p><a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licencia Creative Commons · Reconocimiento No comercial Compartir igual 4.0</a></p>
+  <div class="marca">
+    <span class="mark">📖</span><span class="mark">🔍</span><span class="mark">✏️</span><span class="mark">✅</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================
+   NAVEGACIÓN
+===================================================== */
+const secs = ['inicio','exploracion','concepto','evolucion','mitos','hercules','final','evaluacion'];
+
+function go(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('sec-'+id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.sec===id));
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function updateProgress(){
+  const idx = secs.indexOf(activeSec());
+  const fill = ((idx+1)/secs.length)*100;
+  document.getElementById('progFill').style.width = fill+'%';
+}
+function activeSec(){
+  const a = document.querySelector('.tabs button.active');
+  return a ? a.dataset.sec : 'inicio';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.sec)));
+
+/* =====================================================
+   SECCIÓN 2 · LLUVIA DE IDEAS
+===================================================== */
+function addIdea(){
+  const inp = document.getElementById('ideaInput');
+  const v = inp.value.trim();
+  if(!v) return;
+  const box = document.getElementById('chipBox');
+  const c = document.createElement('span');
+  c.className = 'chip';
+  c.textContent = '✨ '+v;
+  box.appendChild(c);
+  inp.value = '';
+  inp.focus();
+}
+
+/* =====================================================
+   SECCIÓN 2 · ENCUESTA
+===================================================== */
+let votes = [0,0,0,0,0,0];
+function vote(i){
+  votes[i]++;
+  const total = votes.reduce((a,b)=>a+b,0);
+  votes.forEach((v,idx)=>{
+    const pct = Math.round((v/total)*100);
+    document.getElementById('bar'+idx).style.width = pct+'%';
+    document.getElementById('pct'+idx).textContent = pct+'%';
+  });
+  const fb = document.getElementById('encFb');
+  fb.classList.add('info');
+}
+
+/* =====================================================
+   SECCIÓN 3 · CLASIFICACIÓN HÉROE MÍTICO / ACTUAL
+===================================================== */
+const clasData = [
+  {t:'Posee características extraordinarias', r:'mito'},
+  {t:'Puede ser una persona común', r:'actual'},
+  {t:'Relacionado con dioses y mitos', r:'mito'},
+  {t:'Relacionado con acciones sociales', r:'actual'},
+  {t:'Nace de un dios y de un ser humano', r:'mito'},
+  {t:'Ejemplo: médicos y bomberos', r:'actual'},
+  {t:'Ejemplo: Hércules y Aquiles', r:'mito'},
+  {t:'Su modelo proviene de la historieta', r:'actual'}
+];
+let clasSel = {};
+function renderClas(){
+  const box = document.getElementById('clasItems');
+  box.innerHTML = '';
+  clasData.forEach((item,i)=>{
+    const row = document.createElement('div');
+    row.className = 'clas-item';
+    row.id = 'clas-'+i;
+    row.innerHTML = '<span class="st">'+item.t+'</span>'+
+      '<button type="button" onclick="setClas('+i+',\'mito\')" class="btn-m '+ (clasSel[i]==='mito'?'pick':'') +'">🏺 Mítico</button>'+
+      '<button type="button" onclick="setClas('+i+',\'actual\')" class="btn-a '+ (clasSel[i]==='actual'?'pick':'') +'">💗 Actual</button>';
+    box.appendChild(row);
+  });
+}
+function setClas(i,val){
+  clasSel[i] = val;
+  renderClas();
+}
+function checkClas(){
+  let ok = 0;
+  clasData.forEach((item,i)=>{
+    const row = document.getElementById('clas-'+i);
+    row.classList.remove('correcto','incorrecto');
+    if(clasSel[i]===item.r){ ok++; row.classList.add('correcto'); }
+    else row.classList.add('incorrecto');
+  });
+  const fb = document.getElementById('clasFb');
+  if(ok===clasData.length){
+    fb.className = 'fb ok';
+    fb.innerHTML = '<span class="f-label">🎉 ¡Excelente!</span>Clasificaste todas las características correctamente. Ya podés diferenciar al héroe mítico del héroe actual.';
+  } else {
+    fb.className = 'fb warn';
+    fb.innerHTML = '<span class="f-label">🧐 Orientación</span>Respondiste <strong>'+ok+' de '+clasData.length+'</strong> correctamente. Revisá las filas marcadas: el <strong>héroe mítico</strong> tiene relación con lo extraordinario y lo divino; el <strong>héroe actual</strong> suele ser una persona común ligada a acciones sociales.';
+  }
+}
+function resetClas(){ clasSel = {}; renderClas(); const fb=document.getElementById('clasFb'); fb.className='fb'; fb.innerHTML=''; }
+
+/* =====================================================
+   SECCIÓN 4 · LÍNEA DE TIEMPO
+===================================================== */
+const eras = [
+  {t:'Héroe mitológico', ic:'🏺', img:'El h%C3%A9roe%20visto%20desde%20una%20perspectiva%20temporal%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/fussli_aquiles_ante_la_pira_funeraria_de_patroclo_83ad4_oqxg.png', cap:'Aquiles ante la pira funeraria de Patroclo.', txt:'En la mitología, el héroe era consagrado como un ser divino, con cualidades y dones especiales. Muchos eran dioses o semidioses con características humanas. Ulises, Aquiles y Eneas fueron grandes héroes para la mitología griega.'},
+  {t:'Héroe guerrero', ic:'⚔️', img:'', cap:'', txt:'El héroe también fue un guerrero. En Esparta, por ejemplo, los niños eran educados para la guerra desde pequeños: la valentía en combate definía al héroe.'},
+  {t:'Héroe de historietas', ic:'🦸', img:'H%C3%A9roes%20con%20superpoderes%20y%20h%C3%A9roes%20de%20la%20vida%20real%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/6976087418_59719341f5_w_i2vS.png', cap:'Héroes modernos de películas y cómics.', txt:'En libros, films e historietas nace el héroe moderno, dotado de superpoderes y que salva a la humanidad: Batman, Spiderman, Iron Man, la Mujer Maravilla, etc.'},
+  {t:'Héroe cotidiano', ic:'💗', img:'', cap:'', txt:'El héroe de la antigüedad muere de forma simbólica y renace otro que ya no tiene poderes extraordinarios: es un ser real que realiza acciones en beneficio de otros. Doctores, policías, maestros o personas comunes que salvan a otros.'}
+];
+function era(i){
+  document.querySelectorAll('.tl-item').forEach((el,idx)=>el.classList.toggle('active', idx===i));
+  const e = eras[i];
+  let img = '';
+  if(e.img) img = '<img src="'+e.img+'" alt="'+e.t+'">';
+  document.getElementById('eraContent').innerHTML =
+    '<div class="era-card"><h3>'+e.ic+' '+e.t+'</h3><p>'+e.txt+'</p>'+img+'<p class="help">'+e.cap+'</p></div>';
+}
+era(0);
+
+/* =====================================================
+   SECCIÓN 4 · VIDEO EL CAMINO DEL HÉROE
+===================================================== */
+const vidQs = [
+  {t:'Fortaleza', ok:true},
+  {t:'Grandeza', ok:true},
+  {t:'Belleza', ok:false},
+  {t:'Fortachones', ok:false},
+  {t:'Inteligencia', ok:true},
+  {t:'Astucia', ok:false}
+];
+let vidSel = [];
+function renderVid(){
+  const box = document.getElementById('vidQ');
+  box.innerHTML = '';
+  vidQs.forEach((q,i)=>{
+    const lab = document.createElement('button');
+    lab.type = 'button';
+    lab.className = 'quiz-op'+(vidSel.includes(i)?' sel':'');
+    lab.style.display = 'block';
+    lab.style.width = '100%';
+    lab.textContent = '☑ '+q.t;
+    lab.onclick = ()=>toggleVid(i);
+    box.appendChild(lab);
+  });
+}
+function toggleVid(i){
+  vidSel = vidSel.includes(i) ? vidSel.filter(x=>x!==i) : [...vidSel, i];
+  renderVid();
+}
+function checkVid(){
+  const selOk = vidQs.filter((q,i)=>vidSel.includes(i)===q.ok).length;
+  const fb = document.getElementById('vidFb');
+  if(selOk===vidQs.length){
+    fb.className='fb ok';
+    fb.innerHTML='<span class="f-label">🎉 ¡Correcto!</span>Las cualidades heroicas suelen ser fortaleza, grandeza e inteligencia: capacidades extraordinarias. Venus y la astucia no fueron las destacadas.';
+  } else {
+    fb.className='fb warn';
+    fb.innerHTML='<span class="f-label">🧐 Orientación</span>Las cualidades que se destacan en el video son: <strong>fortaleza, grandeza e inteligencia</strong>. Las marcadas en rojo no corresponden.';
+  }
+}
+
+/* =====================================================
+   SECCIÓN 4 · COMPARAR DOS HÉROES
+===================================================== */
+const heroProf = [
+  {n:'Héroe mitológico (Aquiles)', d:'Ser divino o semidiós con dones extraordinarios, incrustado en mitos y leyendas.'},
+  {n:'Héroe guerrero (Esparta)', d:'Educado para la guerra; su heroísmo se mide por la valentía en combate.'},
+  {n:'Héroe de historietas (Spider-Man)', d:'Dotado de superpoderes; salva a la humanidad en cómics, films y series.'},
+  {n:'Héroe cotidiano (una doctora)', d:'Persona común que realiza acciones valiosas en beneficio de otros.'}
+];
+function compareHeroes(){
+  const a = +document.getElementById('cmpA').value;
+  const b = +document.getElementById('cmpB').value;
+  const out = document.getElementById('cmpResult');
+  if(a===b){
+    out.innerHTML = '<div class="fb info"><span class="f-label">ℹ️ Elegí dos distintos</span>Para comparar, seleccioná héroes de diferentes épocas.</div>';
+    return;
+  }
+  out.innerHTML =
+    '<div class="grid2" style="margin-top:14px">'+
+      '<div class="mini-card" style="text-align:left"><h4>'+heroProf[a].n+'</h4><p>'+heroProf[a].d+'</p></div>'+
+      '<div class="mini-card" style="text-align:left"><h4>'+heroProf[b].n+'</h4><p>'+heroProf[b].d+'</p></div>'+
+    '</div>'+
+    '<div style="margin-top:14px;background:var(--parchment);border-radius:12px;padding:14px 18px">'+
+      '<h3>Respondé y fundamentá</h3>'+
+      '<ul style="padding-left:20px"><li>¿Qué características <strong>comparten</strong>?</li><li>¿Qué <strong>diferencias</strong> tienen?</li><li>¿Por qué creés que cada sociedad construye <strong>sus propios héroes</strong>?</li></ul>'+
+    '</div>';
+}
+
+/* =====================================================
+   SECCIÓN 5 · GLOSARIO
+===================================================== */
+function gl(el){
+  const term = el.closest('.gl-term');
+  document.querySelectorAll('.gl-term.open').forEach(t=>{ if(t!==term) t.classList.remove('open'); });
+  term.classList.toggle('open');
+}
+
+/* =====================================================
+   SECCIÓN 5 · DETECTIVES DEL MITO
+===================================================== */
+function has(elm, words){
+  const v = (document.getElementById(elm).value||'').toLowerCase();
+  return words.some(w=>v.includes(w));
+}
+function checkDet(){
+  const fb = document.getElementById('detFb');
+  const res = [];
+  if(has('detP',['hercules','hércules','europeo','euristeo','jupiter','júpiter','león','leon','lea'])) res.push('🕵️ Personajes: identificaste personajes del relato. Recordá que también podés nombrar al león y a Júpiter.');
+  else res.push('🕵️ Personajes: revisá — el relato menciona a Hércules, Euristeo (el rey) y Júpiter, además del león.');
+  if(has('detL',['nemea','floresta','bosque','selva','caverna','gruta','ciudad'])) res.push('📍 Lugar: señalas el lugar de la acción. En el mito es Nemea, su floresta y la caverna.');
+  else res.push('📍 Lugar: fijate que el mito nombra la región de Nemea, la floresta y la caverna del león.');
+  if(has('detT',['fuera del tiempo','antig','mito','mitica','mítica','antiguo','sin tiempo','histórico','historico','lejano'])) res.push('⏳ Tiempo: el mito ocurre fuera del tiempo histórico, en una época mítica y lejana.');
+  else res.push('⏳ Tiempo: pensá que el mito es una narración situada <em>fuera del tiempo histórico</em>.');
+  if(has('detS',['piel invulnerable','monstru','equidna','orto','constelacion','constelación','jupiter','júpiter','sobrenatural','divino','mágico','magico','encantar'])) res.push('✨ Elementos sobrenaturales: encontraste lo extraordinario del relato.');
+  else res.push('✨ Elementos sobrenaturales: buscá la piel invulnerable, el origen monstruoso o la transformación final en constelación.');
+  if(has('detC',['capturar','vencer','dominar','estrangula','león','leon','trabajo','fiera','lucha','combate','asola'])) res.push('⚔️ Conflicto: el conflicto central es el primer trabajo de Hércules: capturar o vencer al león que asola Nemea.');
+  else res.push('⚔️ Conflicto: el conflicto es la misión impuesta por Euristeo: capturar al león que devora personas y rebaños.');
+  fb.className = 'fb ok';
+  fb.innerHTML = '<span class="f-label">📋 Informe del detective</span><ul style="padding-left:18px;margin-top:4px">'+res.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+}
+
+/* =====================================================
+   SECCIÓN 6 · COMPRENSIÓN LECTORA
+===================================================== */
+function checkComp(){
+  const fb = document.getElementById('compFb');
+  const c1=(document.getElementById('comp1').value||'').toLowerCase();
+  const c2=(document.getElementById('comp2').value||'').toLowerCase();
+  const c3=(document.getElementById('comp3').value||'').toLowerCase();
+  const msgs=[];
+  msgs.push(c1.includes('hercules')||c1.includes('hércules')||c1.includes('semidios')||c1.includes('semidiós')
+    ? '✅ ¿Quién es el héroe? Identificaste al protagonista.'
+    : '🧐 ¿Quién es el héroe? Recordá que el héroe del relato es Hércules, un semidiós hijo de Júpiter.');
+  msgs.push(c2.length>10
+    ? '✅ ¿Cómo se lo describe? Detallaste las características del héroe. Podés completar con adjetivos del texto: "sin temor", "con voluntad de vencer", "poderoso".'
+    : '🧐 ¿Cómo se lo describe? Buscá en el texto las palabras que describen a Hércules: sin temor, a pecho descubierto, con voluntad de vencer.');
+  msgs.push(c3.includes('adjetiv')||c3.includes('cualidad')||c3.includes('descri')
+    ? '✅ Categorías de palabras: relacionaste las descripciones con los adjetivos, que expresan cualidades.'
+    : '🧐 Categorías de palabras: las palabras que describen cómo es alguien son los <strong>adjetivos</strong> (ej.: invulnerable, temible, poderoso).');
+  fb.className='fb ok';
+  fb.innerHTML='<span class="f-label">📝 Revisión</span><ul style="padding-left:18px;margin-top:4px">'+msgs.map(m=>'<li>'+m+'</li>').join('')+'</ul>';
+}
+
+/* =====================================================
+   SECCIÓN 6 · TRANSFORMÁ AL HÉROE
+===================================================== */
+function transformHero(){
+  const fb = document.getElementById('thFb');
+  const p=(document.getElementById('thP').value||'').trim();
+  const c=(document.getElementById('thC').value||'').trim();
+  const a=(document.getElementById('thA').value||'').trim();
+  const prod=document.getElementById('thProd').value;
+  const txt=(document.getElementById('thTexto').value||'').trim();
+  if(!p||!c||!a||!txt){
+    fb.className='fb warn';
+    fb.innerHTML='<span class="f-label">🧐 Casi listo</span>Para revisar tu producción completá: <strong>problema actual</strong>, <strong>característica heroica</strong>, <strong>acción</strong> y el texto de tu creación.';
+  } else {
+    fb.className='fb ok';
+    fb.innerHTML='<span class="f-label">🏆 ¡Heroico trabajo!</span>Tu «'+c+'» aplicada al problema «'+p+'» mediante «'+a+'» muestra la transformación del héroe. Verificá que tu '+prod+' incluya: un conflicto claro, la acción del héroe y un desenlace que destaque su característica heroica. ¡Después podés compartir tu producción con la clase!';
+  }
+}
+
+/* =====================================================
+   SECCIÓN 7 · MI HÉROE
+===================================================== */
+function buildHero(){
+  const g = id=>document.getElementById(id).value.trim();
+  const out = document.getElementById('mhOut');
+  const nombre = g('mhNombre')||'Mi héroe';
+  const def = g('mhDef')||'Un ser extraordinario que ayuda a otros.';
+  if(!g('mhDef')||!g('mhHist')){
+    out.innerHTML = '<div class="fb warn"><span class="f-label">🧐 Orientación</span>Completá al menos tu <strong>definición de héroe</strong> y la <strong>breve historia</strong> para generar la ficha.</div>';
+    return;
+  }
+  out.innerHTML =
+    '<div class="ficha-heroe" style="margin-top:16px">'+
+      '<h3>🏅 '+nombre+'</h3>'+
+      '<p><strong>Definición de héroe:</strong> '+def+'</p>'+
+      '<p><strong>Aspecto:</strong> '+(g('mhAspecto')||'—')+'</p>'+
+      '<p><strong>Habilidades:</strong> '+(g('mhHab')||'—')+'</p>'+
+      '<p><strong>Cualidades:</strong> '+(g('mhCual')||'—')+'</p>'+
+      '<p><strong>Fortalezas:</strong> '+(g('mhFort')||'—')+'</p>'+
+      '<p><strong>Debilidades:</strong> '+(g('mhDeb')||'—')+'</p>'+
+      '<p><strong>Héroe antiguo vs. actual:</strong> '+(g('mhCmp')||'—')+'</p>'+
+      '<h3 style="margin-top:10px">📜 Historia</h3><p>'+g('mhHist')+'</p>'+
+    '</div>'+
+    '<div class="fb ok"><span class="f-label">🎉 ¡Completaste tu proyecto!</span>Tu personaje ya tiene identidad propia. Revisá que tengan: características extraordinarias <em>o</em> humanas, un conflicto y una acción heroica.</div>';
+}
+
+/* =====================================================
+   SECCIÓN 8 · QUIZ INTEGRADOR
+===================================================== */
+const quiz = [
+  {q:'¿Cuál es una característica del héroe mitológico?',
+   o:['Es una persona común','Desciende de un dios o de una diosa','Aparece solo en redes sociales'], r:1,
+   f:'Revisá la característica principal del héroe mitológico: generalmente posee una relación con lo extraordinario o sobrenatural; nace de un dios o de una diosa y de un ser humano.'},
+  {q:'Según la RAE, en la mitología antigua el héroe era considerado…',
+   o:['Igual a los dioses','Más que hombre y menos que dios','Un hombre común y corriente'], r:1,
+   f:'El héroe mitológico nace de un dios y de un ser humano, por eso era considerado más que hombre y menos que dios.'},
+  {q:'¿Qué personajes aparecen como héroes de la antigüedad?',
+   o:['Batman y Spiderman','Iron Man y la Mujer Maravilla','Aquiles, Eneas y Ulises'], r:2,
+   f:'Aquiles, Eneas y Ulises fueron grandes héroes de la mitología griega. Los otros son héroes modernos de historietas.'},
+  {q:'Los héroes de la vida real…',
+   o:['Cuentan con superpoderes','Descienden de los dioses','Son personas comunes que realizan acciones valiosas'], r:2,
+   f:'El héroe actual ya no tiene poderes extraordinarios: es un ser real que actúa en beneficio de otros, como doctores, policías o personas solidarias.'},
+  {q:'La palabra «mito» proviene del griego mythos, que significa…',
+   o:['Hablar, conversar y contar','Vencer, luchar y ganar','Cantar, danzar y soñar'], r:0,
+   f:'Mythos se relaciona con el verbo mythiomai y significa hablar, conversar y contar: el mito era originalmente un relato oral.'},
+  {q:'Los mitos griegos servían principalmente para…',
+   o:['Explicar los orígenes del mundo y de los hombres','Entretener con adivinanzas','Registrar los impuestos'], r:0,
+   f:'En la cultura griega, los mitos explicaban los orígenes del mundo y de los hombres, y justificaban la realidad del presente.'},
+  {q:'¿Qué elemento NO pertenece a un relato mítico como el de Hércules?',
+   o:['Un personaje divino o heroico','Elementos sobrenaturales','Un suceso histórico fechado con precisión'], r:2,
+   f:'Los mitos ocurren fuera del tiempo histórico y están llenos de elementos sobrenaturales; no son noticias fechadas.'},
+  {q:'Un héroe cotidiano de la actualidad puede ser…',
+   o:['Solo cine o historieta','Doctor, bombero o persona solidaria','Un semidiós'], r:1,
+   f:'El héroe actual puede ser una persona común: médicos, bomberos, maestros o personas que salvan a otros.'}
+];
+let qSel = {};
+function renderQuiz(){
+  const box = document.getElementById('quizBox');
+  box.innerHTML = '';
+  quiz.forEach((q,qi)=>{
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = '<h4>'+(qi+1)+'. '+q.q+'</h4>';
+    q.o.forEach((op,oi)=>{
+      const b = document.createElement('button');
+      b.type='button';
+      b.className='quiz-op'+(qSel[qi]===oi?' sel':'');
+      b.textContent = op;
+      b.onclick = ()=>chooseQ(qi,oi);
+      div.appendChild(b);
+    });
+    div.innerHTML += '<div class="fb" id="qfb-'+qi+'"></div>';
+    box.appendChild(div);
+  });
+}
+function chooseQ(qi,oi){ qSel[qi]=oi; renderQuiz(); }
+function gradeQuiz(){
+  let ok=0;
+  const fb = document.getElementById('quizFb');
+  const score = document.getElementById('quizScore');
+  quiz.forEach((q,qi)=>{
+    const box = document.getElementById('qfb-'+qi);
+    if(qSel[qi]===q.r){ ok++; box.className='fb ok'; box.innerHTML='<span class="f-label">✅ Correcto</span>'+q.f; }
+    else if(qSel[qi]===undefined){ box.className='fb warn'; box.innerHTML='<span class="f-label">⚠️ Sin responder</span>Elegí una opción y volvé a corregir.'; }
+    else { box.className='fb warn'; box.innerHTML='<span class="f-label">🤔 Casi</span>'+q.f; }
+  });
+  const pct = Math.round((ok/quiz.length)*100);
+  fb.className = 'fb '+(pct===100?'ok':'info');
+  let msg;
+  if(pct===100) msg='🎉 ¡Perfecto! Dominás la figura del héroe a través del tiempo.';
+  else if(pct>=60) msg='👍 Muy bien: revisá las orientaciones en rojo para afianzar lo aprendido y volvé a intentar.';
+  else msg='💪 Buen comienzo: leé nuevamente las secciones y usá las pistas para responder. ¡Podés reintentar!';
+  fb.innerHTML='<span class="f-label">Resultado</span>'+msg;
+  score.innerHTML = '<div class="score-circle" style="--s:'+pct+'"><div class="in"><span style="font-size:1.6rem">'+ok+'/'+quiz.length+'</span><span>'+pct+'%</span></div></div>';
+}
+function resetQuiz(){
+  qSel={};
+  renderQuiz();
+  document.getElementById('quizFb').className='fb';
+  document.getElementById('quizFb').innerHTML='';
+  document.getElementById('quizScore').innerHTML='';
+}
+
+/* =====================================================
+   SECCIÓN 8 · CIERRE Y REFLEXIÓN
+===================================================== */
+function cierre(){
+  const fb = document.getElementById('cierreFb');
+  const antes=(document.getElementById('cierreAntes').value||'').trim();
+  const ahora=(document.getElementById('cierreAhora').value||'').trim();
+  fb.className='fb '+(' ')+'ok';
+  fb.innerHTML = '<span class="f-label">🌅 Tu recorrido</span>'+
+    (antes? 'Antes pensabas que "un héroe es '+antes+'" ' : 'Contanos qué pensabas antes… ') +
+    (ahora? 'y ahora pensás que "'+ahora+'". ' : '') +
+    'Esa transformación de la mirada es justamente lo que estudió Joseph Campbell: el héroe cambia con cada sociedad. ¡Gracias por recorrer este camino!';
+  fb.classList.remove('fb');
+  fb.classList.add('fb','ok');
+}
+
+/* =====================================================
+   INIT
+===================================================== */
+renderClas();
+renderVid();
+renderQuiz();
+updateProgress();
+</script>
+</body>
+</html>
