@@ -260,7 +260,8 @@
 
     <div class="card">
       <h2>🧭 ¿Cómo se recorre?</h2>
-      <p class="lead">Cada sección tiene una actividad. Buscá los íconos que indican qué vas a hacer:</p>
+      <p>Recorrido sugerido: te recomendamos avanzar en el orden propuesto. Cada sección recupera ideas trabajadas anteriormente y te prepara para la siguiente.</p>
+      <p class="lead">Cada sección tiene una actividad. Buscá los íconos que indican qué vas a hacer:</p>      
       <div class="cards-grid">
         <div class="mini-card" onclick="go('exploracion')"><div class="em">💡</div><h4>Explorar</h4><p class="help">Activar ideas previas con la lluvia de ideas y la encuesta.</p></div>
         <div class="mini-card" onclick="go('concepto')"><div class="em">📖</div><h4>Leer</h4><p class="help">Conocer definiciones y contenidos clave.</p></div>
@@ -299,7 +300,7 @@
     <div class="card">
       <span class="act-badge explorar">🔍 Explorar</span>
       <h2>📊 Encuesta interactiva</h2>
-      <p class="lead"><strong>¿Qué características debería tener una persona para ser considerada un héroe?</strong> Votá la opción con la que más coincidís y mirá lo que piensa el resto.</p>
+      <p class="lead"><strong>¿Qué características debería tener una persona para ser considerada un héroe?</strong> Elegí la opción que mejor represente tu idea actual sobre qué significa ser un héroe. Al finalizar el recorrido volverás sobre esta pregunta para reflexionar acerca de si tu respuesta cambió.</p>
       <div class="encuesta" id="encuesta">
         <div class="enc-op" data-opt="0" onclick="vote(0)"><div class="enc-bar" id="bar0"></div><span>🦸 Tener súper poderes</span><span class="pct" id="pct0">0%</span></div>
         <div class="enc-op" data-opt="1" onclick="vote(1)"><div class="enc-bar" id="bar1"></div><span>🛡️ Ser valiente</span><span class="pct" id="pct1">0%</span></div>
@@ -324,6 +325,12 @@
   <!-- SECCIÓN 3 · CONCEPTO DE HÉROE                                -->
   <!-- ============================================================= -->
   <section class="section" id="sec-concepto">
+    <div class="orientacion">
+      <strong>¿Qué vas a explorar?</strong>
+      <p>Conocerás diferentes significados de la palabra héroe y analizarás cómo este concepto puede cambiar según la época y el contexto.</p>
+      <strong>Tu desafío:</strong>
+      <p>comparar las características de los héroes míticos con las de los héroes actuales.</p>
+    </div>
     <div class="card">
       <span class="act-badge leer">📖 Leer</span>
       <h2>Definición de la Real Academia Española</h2>
@@ -370,6 +377,12 @@
   <!-- SECCIÓN 4 · EVOLUCIÓN HISTÓRICA                              -->
   <!-- ============================================================= -->
   <section class="section" id="sec-evolucion">
+    <div class="orientacion">
+      <strong>¿Qué vas a explorar?</strong>
+      <p>La figura del héroe no siempre fue igual. En esta sección recorrerás algunos cambios en la forma en que las sociedades imaginaron a sus héroes.</p>
+      <strong>Tu desafío:</strong>
+      <p>identificar semejanzas y diferencias entre héroes de distintas épocas.</p>
+    </div>
     <div class="card">
       <span class="act-badge explorar">🔍 Explorar</span>
       <h2>El héroe a través del tiempo</h2>
@@ -391,11 +404,11 @@
     <div class="card">
       <span class="act-badge evaluar">✅ Evaluar</span>
       <h2>🎬 El camino del héroe</h2>
-      <p class="lead">Mirá el video y respondé: ¿qué cualidades tienen los héroes que aparecen?</p>
+      <p class="lead">Muchos héroes, aunque pertenezcan a historias diferentes, atraviesan momentos similares.</p>
       <div class="video-wrap" style="position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0">
         <iframe style="position:absolute;inset:0;width:100%;height:100%" src="https://www.youtube.com/embed/ECFip3dOCNQ" title="El camino del héroe (TED-Ed)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <h3>Marcá todas las cualidades que viste en el video:</h3>
+      <h3>Identificá los momentos del recorrido:</h3>
       <div id="vidQ"></div>
       <div style="margin-top:12px"><button class="btn" onclick="checkVid()">Comprobar</button></div>
       <div class="fb" id="vidFb"></div>
@@ -438,6 +451,12 @@
   <!-- SECCIÓN 5 · LOS MITOS                                        -->
   <!-- ============================================================= -->
   <section class="section" id="sec-mitos">
+    <div class="orientacion">
+      <strong>¿Qué vas a aprender?</strong>
+      <p>Conocerás qué es un mito, cuál fue su importancia en las sociedades antiguas y qué relación tiene con la figura del héroe.</p>
+      <strong>Después:</strong>
+      <p>aplicarás estas ideas al análisis del mito de Hércules.</p>
+    </div>
     <div class="card">
       <span class="act-badge leer">📖 Leer</span>
       <h2>¿Qué es un mito?</h2>
@@ -495,18 +514,18 @@
 
     <div class="card">
       <span class="act-badge evaluar">✅ Evaluar</span>
-      <h2>🕵️ Detectives del mito</h2>
-      <p class="lead">Leé este fragmento del mito y completá el informe del detective.</p>
+      <h2>🦁 Siguiendo las huellas del héroe</h2>
+      <p class="lead">Volvamos sobre el relato de Hércules. Identificá los elementos que permiten comprender quién es el héroe, cuál es el desafío que enfrenta y qué elementos propios del mito aparecen en la historia.</p>
       <div style="background:#fcebba;border:2px solid #d9b96a;border-radius:12px;padding:16px;font-style:italic;margin:12px 0">
         «Un temible león asola la región de <strong>Nemea</strong> y devora personas y rebaños. Tiene la piel <strong>invulnerable</strong> y habita una caverna con dos salidas. Capturarlo es el primer trabajo que el rey <strong>Euristeo</strong> impone a <strong>Hércules</strong>. El héroe parte hacia la floresta, sin temor y con la voluntad de vencer. Cuando lo encuentra, dispara una flecha que no logra herirlo. Entonces pelea cuerpo a cuerpo y logra <strong>estrangularlo</strong>. <strong>Júpiter</strong> transforma al león en una <strong>constelación</strong> que recuerda para siempre la gloria de Hércules.»
       </div>
       <div class="grid2">
-        <div><label>🕵️ Personajes</label><textarea id="detP">Hércules</textarea></div>
-        <div><label>📍 Lugar</label><textarea id="detL"></textarea></div>
-        <div><label>⏳ Tiempo</label><textarea id="detT"></textarea></div>
-        <div><label>✨ Elementos sobrenaturales</label><textarea id="detS" placeholder="Ej.: león con piel invulnerable…"></textarea></div>
+        <div><label>🕵️ El héroe</label><textarea id="detP">Hércules</textarea></div>
+        <div><label>📍 El lugar donde ocurre la historia</label><textarea id="detL"></textarea></div>
+        <div><label>⏳ El tiempo o contexto del relato</label><textarea id="detT"></textarea></div>
+        <div><label>✨ Elementos extraordinarios</label><textarea id="detS" placeholder="Ej.: león con piel invulnerable…"></textarea></div>
       </div>
-      <label>⚔️ Conflicto</label><textarea id="detC"></textarea>
+      <label>⚔️ El desafío o conflicto</label><textarea id="detC"></textarea>
       <div style="margin-top:12px"><button class="btn" onclick="checkDet()">Enviar informe</button></div>
       <div class="fb" id="detFb"></div>
     </div>
@@ -521,6 +540,10 @@
   <!-- SECCIÓN 6 · HÉRCULES                                         -->
   <!-- ============================================================= -->
   <section class="section" id="sec-hercules">
+    <div class="orientacion">
+      <strong>¿Qué vas a hacer?</strong>
+      <p>Primero observarás una imagen para anticipar qué puede suceder en el relato. Luego leerás el mito y analizarás cómo aparece representado Hércules como héroe.</p>      
+    </div>
     <div class="card">
       <span class="act-badge explorar">🔍 Explorar</span>
       <h2>Analicemos una imagen</h2>
@@ -600,6 +623,10 @@
   <!-- SECCIÓN 7 · ACTIVIDAD FINAL · MI HÉROE                       -->
   <!-- ============================================================= -->
   <section class="section" id="sec-final">
+    <div class="orientacion">
+      <strong>¿Qué vas a hacer?</strong>
+      <p>Vas a integrar las ideas trabajadas durante todo el recorrido para crear tu propio héroe y construir una historia.</p>      
+    </div>
     <div class="card">
       <span class="act-badge crear">✏️ Crear</span>
       <h2>🎭 Proyecto final: «Mi héroe»</h2>
@@ -641,23 +668,53 @@
   </section>
 
   <!-- ============================================================= -->
-  <!-- SECCIÓN 8 · EVALUACIÓN Y CIERRE                              -->
+  <!-- SECCIÓN 8 · EVALUACIÓN FINAL                                  -->
   <!-- ============================================================= -->
   <section class="section" id="sec-evaluacion">
     <div class="card">
       <span class="act-badge evaluar">✅ Evaluar</span>
-      <h2>Evaluación integradora</h2>
-      <p class="lead">Respondé las preguntas. En cada una vas a recibir una retroalimentación que te ayuda a seguir aprendiendo.</p>
-      <div id="quizBox"></div>
-      <div style="margin-top:14px">
-        <button class="btn" onclick="gradeQuiz()">Corregir evaluación</button>
-        <button class="btn terra" onclick="resetQuiz()" style="margin-left:8px">Reiniciar</button>
+      <h2>Comprobá tus aprendizajes</h2>
+      <p class="lead">Respondé este cuestionario final para repasar los conceptos clave del recorrido.</p>
+      
+      <div class="quiz-q" data-q="0">
+        <h4>1. ¿Cuál es una diferencia clave entre el héroe mítico y el actual?</h4>
+        <div class="quiz-op" onclick="selOpQuiz(this, 0)">A) El héroe mítico siempre usa capa y antifaz.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 0)" data-correct="true">B) El héroe mítico solía descender de los dioses o poseer fuerza sobrenatural, mientras que el actual suele ser una persona común con acciones solidarias.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 0)">C) No hay ninguna diferencia entre ambos.</div>
       </div>
-      <div class="fb" id="quizFb"></div>
-      <div id="quizScore" style="text-align:center;margin-top:10px"></div>
+
+      <div class="quiz-q" data-q="1">
+        <h4>2. ¿Qué significa etimológicamente la palabra "mito"?</h4>
+        <div class="quiz-op" onclick="selOpQuiz(this, 1)">A) Historia escrita en piedra.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 1)" data-correct="true">B) Relato oral vinculado al verbo hablar, conversar o contar.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 1)">C) Leyenda moderna de ciencia ficción.</div>
+      </div>
+
+      <div class="quiz-q" data-q="2">
+        <h4>3. Según el recorrido, ¿cómo se caracterizan los héroes en las historietas (siglo XX)?</h4>
+        <div class="quiz-op" onclick="selOpQuiz(this, 2)" data-correct="true">A) Combinan poderes extraordinarios (mitológicos) con problemas cotidianos e identidad secreta.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 2)">B) Son únicamente dioses griegos que viven en el monte Olimpo.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 2)">C) No tienen ninguna habilidad especial ni desafíos.</div>
+      </div>
+
+      <div class="quiz-q" data-q="3">
+        <h4>4. ¿Qué rol cumplían los mitos en la antigua Grecia?</h4>
+        <div class="quiz-op" onclick="selOpQuiz(this, 3)">A) Eran únicamente cuentos infantiles sin importancia religiosa.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 3)" data-correct="true">B) Explicaban el origen del mundo, de los hombres y servían para justificar la realidad del presente a través de modelos heroicos.</div>
+        <div class="quiz-op" onclick="selOpQuiz(this, 3)">C) Servían exclusivamente para registrar fechas históricas exactas.</div>
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn gold" onclick="evaluarFinal()">Ver resultado final</button>
+      </div>
+      <div class="fb" id="evalFb"></div>
     </div>
 
-    <div class="card">
+    <div class="nav-next">
+      <button class="btn ghost" onclick="go('final')">← Volver</button>
+      <button class="btn" onclick="go('inicio')">Reiniciar recorrido ↺</button>
+    </div>
+<div class="card">
       <span class="act-badge crear">✏️ Crear</span>
       <h2>🏁 Cierre: el héroe que sabemos ver</h2>
       <p class="lead">Ahora volvé a tu lista de ideas de la <strong>Sección Exploración</strong> y mirá cuánto cambió tu mirada.</p>
@@ -674,14 +731,9 @@
       <div style="margin-top:14px"><button class="btn gold" onclick="cierre()">Compartir mi reflexión</button></div>
       <div class="fb" id="cierreFb"></div>
     </div>
-
-    <div class="nav-next">
-      <button class="btn ghost" onclick="go('final')">← Volver</button>
-      <button class="btn ghost" onclick="go('inicio')">🏛️ Volver al inicio</button>
-    </div>
+  </section>            
   </section>
 </main>
-
 <footer>
   <p><strong>La figura del héroe: del mito antiguo al héroe actual</strong></p>
   <p>Rediseño del MED <em>«La figura del héroe en los mitos»</em> · Lengua Española · Tramo 5 · Grado 8</p>
@@ -692,7 +744,6 @@
     <span class="mark">📖</span><span class="mark">🔍</span><span class="mark">✏️</span><span class="mark">✅</span>
   </div>
 </footer>
-
 <script>
 /* =====================================================
    NAVEGACIÓN
@@ -804,7 +855,7 @@ function resetClas(){ clasSel = {}; renderClas(); const fb=document.getElementBy
    SECCIÓN 4 · LÍNEA DE TIEMPO
 ===================================================== */
 const eras = [
-  {t:'Héroe mitológico', ic:'🏺', img:'El h%C3%A9roe%20visto%20desde%20una%20perspectiva%20temporal%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/fussli_aquiles_ante_la_pira_funeraria_de_patroclo_83ad4_oqxg.png', cap:'Aquiles ante la pira funeraria de Patroclo.', txt:'En la mitología, el héroe era consagrado como un ser divino, con cualidades y dones especiales. Muchos eran dioses o semidioses con características humanas. Ulises, Aquiles y Eneas fueron grandes héroes para la mitología griega.'},
+  {t:'Héroe mitológico', ic:'🏺', img:'fussli_aquiles_ante_la_pira_funeraria_de_patroclo_83ad4_oqxg.png', cap:'Aquiles ante la pira funeraria de Patroclo.', txt:'En la mitología, el héroe era consagrado como un ser divino, con cualidades y dones especiales. Muchos eran dioses o semidioses con características humanas. Ulises, Aquiles y Eneas fueron grandes héroes para la mitología griega.'},
   {t:'Héroe guerrero', ic:'⚔️', img:'', cap:'', txt:'El héroe también fue un guerrero. En Esparta, por ejemplo, los niños eran educados para la guerra desde pequeños: la valentía en combate definía al héroe.'},
   {t:'Héroe de historietas', ic:'🦸', img:'H%C3%A9roes%20con%20superpoderes%20y%20h%C3%A9roes%20de%20la%20vida%20real%20_%20La%20figura%20del%20h%C3%A9roe%20en%20los%20mitos_files/6976087418_59719341f5_w_i2vS.png', cap:'Héroes modernos de películas y cómics.', txt:'En libros, films e historietas nace el héroe moderno, dotado de superpoderes y que salva a la humanidad: Batman, Spiderman, Iron Man, la Mujer Maravilla, etc.'},
   {t:'Héroe cotidiano', ic:'💗', img:'', cap:'', txt:'El héroe de la antigüedad muere de forma simbólica y renace otro que ya no tiene poderes extraordinarios: es un ser real que realiza acciones en beneficio de otros. Doctores, policías, maestros o personas comunes que salvan a otros.'}
@@ -823,12 +874,12 @@ era(0);
    SECCIÓN 4 · VIDEO EL CAMINO DEL HÉROE
 ===================================================== */
 const vidQs = [
-  {t:'Fortaleza', ok:true},
-  {t:'Grandeza', ok:true},
-  {t:'Belleza', ok:false},
-  {t:'Fortachones', ok:false},
-  {t:'Inteligencia', ok:true},
-  {t:'Astucia', ok:false}
+  {t:'Las Pruebas', ok:true},
+  {t:'La ayuda o los recursos', ok:true},
+  {t:'Rendirse', ok:false},
+  {t:'La Negación', ok:false},
+  {t:'La transformacion', ok:true},
+  {t:'El Abandono', ok:false}
 ];
 let vidSel = [];
 function renderVid(){
@@ -854,10 +905,12 @@ function checkVid(){
   const fb = document.getElementById('vidFb');
   if(selOk===vidQs.length){
     fb.className='fb ok';
-    fb.innerHTML='<span class="f-label">🎉 ¡Correcto!</span>Las cualidades heroicas suelen ser fortaleza, grandeza e inteligencia: capacidades extraordinarias. Venus y la astucia no fueron las destacadas.';
+    fb.innerHTML='<span class="f-label">🎉 ¡Correcto!</span>El Camino suele incluir Las Pruebas, La ayuda o los recursos y La transformacion';
   } else {
     fb.className='fb warn';
-    fb.innerHTML='<span class="f-label">🧐 Orientación</span>Las cualidades que se destacan en el video son: <strong>fortaleza, grandeza e inteligencia</strong>. Las marcadas en rojo no corresponden.';
+    fb.innerHTML='<span class="f-label">🧐 Revisá tu selección</span>' +
+    'Volvé a pensar cuáles opciones representan momentos que ayudan al héroe ' +
+    'a avanzar en su recorrido y cuáles implicarían abandonar la aventura.';
   }
 }
 
@@ -919,7 +972,7 @@ function checkDet(){
   if(has('detC',['capturar','vencer','dominar','estrangula','león','leon','trabajo','fiera','lucha','combate','asola'])) res.push('⚔️ Conflicto: el conflicto central es el primer trabajo de Hércules: capturar o vencer al león que asola Nemea.');
   else res.push('⚔️ Conflicto: el conflicto es la misión impuesta por Euristeo: capturar al león que devora personas y rebaños.');
   fb.className = 'fb ok';
-  fb.innerHTML = '<span class="f-label">📋 Informe del detective</span><ul style="padding-left:18px;margin-top:4px">'+res.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+  fb.innerHTML = '<span class="f-label">🔎 Análisis del relato heroico</span><ul style="padding-left:18px;margin-top:4px">'+res.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
 }
 
 /* =====================================================
@@ -933,13 +986,13 @@ function checkComp(){
   const msgs=[];
   msgs.push(c1.includes('hercules')||c1.includes('hércules')||c1.includes('semidios')||c1.includes('semidiós')
     ? '✅ ¿Quién es el héroe? Identificaste al protagonista.'
-    : '🧐 ¿Quién es el héroe? Recordá que el héroe del relato es Hércules, un semidiós hijo de Júpiter.');
+    : '🧐 Revisá quién enfrenta voluntariamente el peligro y realiza la acción principal para superar el desafío.');
   msgs.push(c2.length>10
     ? '✅ ¿Cómo se lo describe? Detallaste las características del héroe. Podés completar con adjetivos del texto: "sin temor", "con voluntad de vencer", "poderoso".'
-    : '🧐 ¿Cómo se lo describe? Buscá en el texto las palabras que describen a Hércules: sin temor, a pecho descubierto, con voluntad de vencer.');
+    : '🧐 Volvé al momento en que el personaje se prepara para enfrentar al león. Buscá palabras o expresiones que indiquen cómo actúa frente al peligro.');
   msgs.push(c3.includes('adjetiv')||c3.includes('cualidad')||c3.includes('descri')
     ? '✅ Categorías de palabras: relacionaste las descripciones con los adjetivos, que expresan cualidades.'
-    : '🧐 Categorías de palabras: las palabras que describen cómo es alguien son los <strong>adjetivos</strong> (ej.: invulnerable, temible, poderoso).');
+    : '🧐 Pensá qué tipo de palabras utilizamos para expresar cualidades o características de una persona.');
   fb.className='fb ok';
   fb.innerHTML='<span class="f-label">📝 Revisión</span><ul style="padding-left:18px;margin-top:4px">'+msgs.map(m=>'<li>'+m+'</li>').join('')+'</ul>';
 }
@@ -1066,7 +1119,35 @@ function resetQuiz(){
   document.getElementById('quizFb').innerHTML='';
   document.getElementById('quizScore').innerHTML='';
 }
+let respuestasEval = {};
 
+  function selOpQuiz(element, qIndex) {
+    const quizQ = element.closest('.quiz-q');
+    quizQ.querySelectorAll('.quiz-op').forEach(op => op.classList.remove('sel'));
+    element.classList.add('sel');
+    respuestasEval[qIndex] = element.hasAttribute('data-correct');
+  }
+
+  function evaluarFinal() {
+    const fb = document.getElementById('evalFb');
+    const totalPreguntas = 4; // Actualizado a 4 preguntas totales
+    
+    let aciertos = Object.values(respuestasEval).filter(val => val === true).length;
+    let respondidas = Object.keys(respuestasEval).length;
+
+    if (respondidas < totalPreguntas) {
+      fb.className = 'fb warn';
+      fb.innerHTML = `<span class="f-label">Atención</span>Por favor, respondé todas las preguntas del quiz (${respondidas}/${totalPreguntas}) antes de ver el resultado.`;
+      return;
+    }
+
+    fb.className = 'fb ok';
+    if (aciertos === totalPreguntas) {
+      fb.innerHTML = `<span class="f-label">¡Felicitaciones! (${aciertos}/${totalPreguntas} correctas)</span>Completaste todas las secciones de forma excelente y demostraste comprender a la perfección la evolución de la figura del héroe.`;
+    } else {
+      fb.innerHTML = `<span class="f-label">¡Buen intento! (${aciertos}/${totalPreguntas} correctas)</span>Repasá los conceptos de las secciones anteriores para afianzar tus conocimientos y volvé a intentarlo.`;
+    }
+  }
 /* =====================================================
    SECCIÓN 8 · CIERRE Y REFLEXIÓN
 ===================================================== */
